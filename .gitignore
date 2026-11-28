@@ -1,0 +1,4 @@
+# Reference material that must never be published
+*.pdf
+# macOS
+.DS_Store

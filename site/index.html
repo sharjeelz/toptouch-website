@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Top Touch Consulting</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="">
+<meta name="theme-color" content="#0a1a33">
+<link rel="canonical" href="https://toptouchconsulting.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toptouchconsulting.com/">
+<meta property="og:title" content="Top Touch Consulting">
+<meta property="og:description" data-i18n-attr="content:meta.desc" content="">
+<meta property="og:image" content="https://toptouchconsulting.com/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Top Touch Consulting, home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="15" width="22" height="5.5" rx="2.75" fill="currentColor"/><rect x="17.25" y="15" width="5.5" height="25" rx="2.75" fill="currentColor"/><circle cx="36" cy="12" r="3.6" fill="var(--gold)"/><path d="M36 4.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/><path d="M36 .8a11.2 11.2 0 0 1 11.2 11.2" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" opacity=".45"/></svg>
+      <span class="brand-t"><b>TOP TOUCH</b><small>CONSULTING</small></span>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#how" data-i18n="nav.how">How we work</a>
+      <a href="#models" data-i18n="nav.models">Engagement</a>
+      <a href="#why" data-i18n="nav.why">Why us</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
+      <a class="btn btn-gold btn-sm" href="#contact" data-i18n="nav.cta">Talk to us</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Technology consulting</p>
+      <h1 data-i18n="hero.title">Technology that works the way your business does</h1>
+      <span class="rule"></span>
+      <p class="lede" data-i18n="hero.lede"></p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#contact" data-i18n="hero.cta1">Start a conversation</a>
+        <a class="btn btn-ghost" href="#services" data-i18n="hero.cta2">Explore services</a>
+      </div>
+      <p class="hero-tag" data-i18n="hero.tag"></p>
+    </div>
+  </section>
+
+  <section class="band light" id="value">
+    <div class="wrap">
+      <h2 class="h2" data-i18n="value.title"></h2><span class="rule"></span>
+      <div class="values" id="values"></div>
+    </div>
+  </section>
+
+  <section class="band dark" id="services">
+    <div class="wrap">
+      <div class="head-row">
+        <div><h2 class="h2 caps" data-i18n="svc.title">Services</h2><span class="rule"></span></div>
+        <p class="sub" data-i18n="svc.lede"></p>
+      </div>
+      <div class="services" id="svc-grid"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="how">
+    <div class="wrap">
+      <h2 class="h2" data-i18n="how.title"></h2><span class="rule"></span>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="band navy" id="models">
+    <div class="wrap">
+      <h2 class="h2" data-i18n="models.title"></h2><span class="rule"></span>
+      <div class="models" id="models-grid"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="tech">
+    <div class="wrap two">
+      <div>
+        <h2 class="h2" data-i18n="tech.title"></h2><span class="rule"></span>
+        <p class="sub" data-i18n="tech.lede"></p>
+        <div class="chips" id="tech-chips"></div>
+      </div>
+      <div>
+        <h2 class="h2" data-i18n="ind.title"></h2><span class="rule"></span>
+        <ul class="industries" id="industries"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="why">
+    <div class="wrap">
+      <div class="head-row">
+        <div><h2 class="h2 caps" data-i18n="why.title"></h2><span class="rule"></span></div>
+        <p class="sub" data-i18n="why.lede"></p>
+      </div>
+      <div class="whys" id="whys"></div>
+    </div>
+  </section>
+
+  <section class="band light" id="contact">
+    <div class="wrap two contact">
+      <div>
+        <h2 class="h2" data-i18n="contact.title"></h2><span class="rule"></span>
+        <p class="sub" data-i18n="contact.lede"></p>
+        <!-- TODO: phone and location still to be added -->
+        <dl class="cinfo">
+          <div><dt data-i18n="contact.email.l">Email</dt><dd><a class="mail" href="mailto:ceo@raheelzubairholdings.com">ceo@raheelzubairholdings.com</a></dd></div>
+          <div><dt data-i18n="contact.phone.l">Phone</dt><dd class="todo" data-i18n="contact.todo">To be added</dd></div>
+          <div><dt data-i18n="contact.loc.l">Location</dt><dd class="todo" data-i18n="contact.todo">To be added</dd></div>
+        </dl>
+      </div>
+      <form class="form" id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label><span data-i18n="contact.name">Name</span><input id="f-name" name="name" required autocomplete="name"></label>
+        <label><span data-i18n="contact.email">Email</span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        <label><span data-i18n="contact.company">Company</span><input id="f-company" name="company" autocomplete="organization"></label>
+        <label><span data-i18n="contact.service">What do you need?</span><select id="f-service" name="service"></select></label>
+        <label class="full"><span data-i18n="contact.msg">Message</span><textarea id="f-msg" name="message" rows="5" required></textarea></label>
+        <button class="btn btn-gold full" type="submit" data-i18n="contact.send">Send message</button>
+        <p class="form-note full" id="form-note" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="/" aria-label="Top Touch Consulting, home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="15" width="22" height="5.5" rx="2.75" fill="currentColor"/><rect x="17.25" y="15" width="5.5" height="25" rx="2.75" fill="currentColor"/><circle cx="36" cy="12" r="3.6" fill="var(--gold)"/><path d="M36 4.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/><path d="M36 .8a11.2 11.2 0 0 1 11.2 11.2" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" opacity=".45"/></svg>
+      <span class="brand-t"><b>TOP TOUCH</b><small>CONSULTING</small></span></a>
+    <p data-i18n="footer.tag"></p>
+    <p class="copy">© <span id="year"></span> Top Touch Consulting. <span data-i18n="footer.rights"></span></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

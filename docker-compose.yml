@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: toptouch-site
+    ports:
+      - "127.0.0.1:8090:80"   # preview at http://localhost:8090
+    volumes:
+      - ./site:/usr/share/nginx/html:ro   # edits show up on refresh, no rebuild needed
+    restart: unless-stopped
