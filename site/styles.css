@@ -175,3 +175,29 @@ html[lang=ar] .svc h3,html[lang=ar] .value h3,html[lang=ar] .why h3,html[lang=ar
 @media(min-width:1100px){.values{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:700px) and (max-width:1099px){.values{grid-template-columns:repeat(6,minmax(0,1fr))}.value{grid-column:span 2}.value:nth-child(n+4){grid-column:span 3}}
 .phones{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+
+/* software products */
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.product{display:flex;gap:20px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.product:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(10,26,51,.45)}
+.product img{width:88px;height:88px;flex:none;border-radius:20px}
+.product h3{margin:8px 0 6px;font-size:20px}
+.product p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.product .more{font-weight:600;color:var(--navy3);border-bottom:1px solid var(--gold)}
+.product.soon img{filter:grayscale(.6);opacity:.75}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e8f6ee;color:#17603a}
+.badge.gold{background:#fbf3df;color:#8a6414}
+
+/* product page */
+.p-hero .hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.p-hero .app-icon{width:clamp(140px,18vw,220px);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.req{margin:22px 0 0;color:rgba(255,255,255,.6);font-size:13.5px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.note{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.note h3{margin:0 0 8px;font-size:18px}
+.note p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.legal p{max-width:75ch;color:var(--muted)}
+.legal h2{margin-top:8px}
+@media(max-width:700px){.p-hero .hero-in{grid-template-columns:1fr}.p-hero .app-icon{order:-1;width:120px}.product{flex-direction:column}}
+.values.feats{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.values.feats .value{grid-column:auto}

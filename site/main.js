@@ -1,4 +1,4 @@
-{
+(() => {
   const T = window.I18N;
   const $ = (s) => document.querySelector(s);
 
@@ -51,18 +51,27 @@
     document.title = t('meta.title');
     $('#lang').textContent = lang === 'ar' ? 'English' : 'العربية';
 
-    $('#values').innerHTML = VALUES.map((ic, i) => `<div class="value rv">${icon(ic)}<h3>${esc(t(`value.${i + 1}.t`))}</h3><p>${esc(t(`value.${i + 1}.d`))}</p></div>`).join('');
-    $('#svc-grid').innerHTML = SERVICES.map(([k, ic]) => `<article class="svc rv">${icon(ic)}<h3>${esc(t(`svc.${k}.t`))}</h3><p>${esc(t(`svc.${k}.d`))}</p><ul>${
-      t(`svc.${k}.l`).split('|').map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
-    $('#steps').innerHTML = [1, 2, 3, 4].map((i) => `<li class="rv"><h3>${esc(t(`how.${i}.t`))}</h3><p>${esc(t(`how.${i}.d`))}</p></li>`).join('');
-    $('#models-grid').innerHTML = MODELS.map((ic, i) => `<div class="model rv">${icon(ic)}<h3>${esc(t(`models.${i + 1}.t`))}</h3><p>${esc(t(`models.${i + 1}.d`))}</p></div>`).join('');
-    $('#tech-chips').innerHTML = TECH.map((x) => `<span class="chip">${esc(x)}</span>`).join('');
-    $('#industries').innerHTML = t('ind.list').split('|').map((x) => `<li class="rv">${esc(x)}</li>`).join('');
-    $('#whys').innerHTML = WHYS.map((ic, i) => `<div class="why rv">${icon(ic)}<h3>${esc(t(`why.${i + 1}.t`))}</h3><p>${esc(t(`why.${i + 1}.d`))}</p></div>`).join('');
+    // Each page only has some of these sections; fill the ones that exist.
+    const put = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+    put('#values', VALUES.map((ic, i) => `<div class="value rv">${icon(ic)}<h3>${esc(t(`value.${i + 1}.t`))}</h3><p>${esc(t(`value.${i + 1}.d`))}</p></div>`).join(''));
+    put('#svc-grid', SERVICES.map(([k, ic]) => `<article class="svc rv">${icon(ic)}<h3>${esc(t(`svc.${k}.t`))}</h3><p>${esc(t(`svc.${k}.d`))}</p><ul>${
+      t(`svc.${k}.l`).split('|').map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join(''));
+    put('#steps', [1, 2, 3, 4].map((i) => `<li class="rv"><h3>${esc(t(`how.${i}.t`))}</h3><p>${esc(t(`how.${i}.d`))}</p></li>`).join(''));
+    put('#models-grid', MODELS.map((ic, i) => `<div class="model rv">${icon(ic)}<h3>${esc(t(`models.${i + 1}.t`))}</h3><p>${esc(t(`models.${i + 1}.d`))}</p></div>`).join(''));
+    put('#tech-chips', TECH.map((x) => `<span class="chip">${esc(x)}</span>`).join(''));
+    put('#industries', t('ind.list').split('|').map((x) => `<li class="rv">${esc(x)}</li>`).join(''));
+    put('#whys', WHYS.map((ic, i) => `<div class="why rv">${icon(ic)}<h3>${esc(t(`why.${i + 1}.t`))}</h3><p>${esc(t(`why.${i + 1}.d`))}</p></div>`).join(''));
+    put('#inv-features', t('inv.features').split('|').map((x) => {
+      const [h, d] = x.split('::');
+      return `<div class="value rv"><h3>${esc(h)}</h3><p>${esc(d || '')}</p></div>`;
+    }).join(''));
 
-    const sel = $('#f-service'), cur = sel.value;
-    sel.innerHTML = `<option value="">${esc(t('contact.service.any'))}</option>` + SERVICES.map(([k]) => `<option value="${k}">${esc(t(`svc.${k}.t`))}</option>`).join('');
-    sel.value = cur;
+    const sel = $('#f-service');
+    if (sel) {
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">${esc(t('contact.service.any'))}</option>` + SERVICES.map(([k]) => `<option value="${k}">${esc(t(`svc.${k}.t`))}</option>`).join('');
+      sel.value = cur;
+    }
     reveal();
   }
 
@@ -85,7 +94,7 @@
   const navObs = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   }), {rootMargin: '-45% 0px -50% 0px'});
-  ['services', 'how', 'models', 'why', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) navObs.observe(s); });
+  ['services', 'how', 'models', 'software', 'why', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) navObs.observe(s); });
 
   // fade sections in as they scroll into view
   const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
@@ -95,7 +104,7 @@
 
   // contact form: Netlify Forms collects submissions (Netlify dashboard > Forms > contact)
   const form = $('#form');
-  form.addEventListener('submit', async (e) => {
+  if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
     let ok = true;
     ['#f-name', '#f-email', '#f-msg'].forEach((s) => { const el = $(s); const bad = !el.value.trim() || (el.type === 'email' && !el.checkValidity()); el.setAttribute('aria-invalid', String(bad)); if (bad) ok = false; });
@@ -115,11 +124,22 @@
     if (sent) form.reset();
   });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('#year').forEach((el) => { el.textContent = new Date().getFullYear(); });
   render(lang);
 
+  // download buttons: put the visitor's own system first
+  const ua = navigator.userAgent || '';
+  const os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : '';
+  if (os) document.querySelectorAll('[data-os]').forEach((a) => {
+    const mine = a.dataset.os === os;
+    a.classList.toggle('btn-gold', mine); a.classList.toggle('btn-ghost', !mine);
+    if (mine) a.parentElement.prepend(a);
+  });
+
   // hero network animation: drifting nodes joined by fine lines, off under reduced motion
-  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  const cv = document.getElementById('net');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W = 0, H = 0, pts = [], raf = 0;
   function size() {
@@ -147,4 +167,4 @@
   const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); size(); frame(); });
   ro.observe(cv);
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) frame(); });
-}
+})();
