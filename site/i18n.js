@@ -74,6 +74,7 @@ window.I18N = {
     "contact.fail": "Sorry, the message couldn't be sent. Please try again, or contact us by email or phone.",
     "contact.email.l": "Email", "contact.phone.l": "Phone", "contact.loc.l": "Location",
     "contact.todo": "To be added",
+    "contact.loc.v": "Riyadh, Saudi Arabia",
 
     "footer.tag": "Technology consulting for growing businesses.",
     "footer.rights": "All rights reserved."
@@ -153,6 +154,7 @@ window.I18N = {
     "contact.fail": "عذراً، تعذّر إرسال الرسالة. يرجى المحاولة مرة أخرى، أو التواصل معنا عبر البريد الإلكتروني أو الهاتف.",
     "contact.email.l": "البريد الإلكتروني", "contact.phone.l": "الهاتف", "contact.loc.l": "الموقع",
     "contact.todo": "سيُضاف لاحقاً",
+    "contact.loc.v": "الرياض، المملكة العربية السعودية",
 
     "footer.tag": "استشارات تقنية للشركات النامية.",
     "footer.rights": "جميع الحقوق محفوظة."
