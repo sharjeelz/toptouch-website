@@ -40,8 +40,13 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
+  // The latest Top Touch Invoices version, read from its releases below; until then the
+  // "Version {v} ·" part of the text is left out.
+  let appVersion = '';
+  const fill = (s) => appVersion ? s.replace('{v}', appVersion) : s.replace(/^[^·]*\{v\}[^·]*·\s*/, '');
+
   function render(lang) {
-    const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || '';
+    const t = (k) => fill((T[lang] && T[lang][k]) || T.en[k] || '');
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
@@ -126,6 +131,14 @@
 
   document.querySelectorAll('#year').forEach((el) => { el.textContent = new Date().getFullYear(); });
   render(lang);
+
+  // the download buttons always fetch the latest release; show which version that is
+  if ($('[data-i18n="inv.req"]')) {
+    fetch('https://api.github.com/repos/sharjeelz/top-touch-invoices-releases/releases/latest')
+      .then((r) => r.ok ? r.json() : null)
+      .then((rel) => { if (rel && rel.tag_name) { appVersion = rel.tag_name.replace(/^v/, ''); render(lang); } })
+      .catch(() => {});
+  }
 
   // download buttons: put the visitor's own system first
   const ua = navigator.userAgent || '';
