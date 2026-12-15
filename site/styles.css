@@ -208,15 +208,12 @@ a.lang{display:inline-flex;align-items:center;text-decoration:none}
 
 /* footer legal line */
 .foot .legal-line{width:100%;font-size:13px;color:rgba(255,255,255,.55)}
-/* registration badges: the official white logos for dark backgrounds, from zatca.gov.sa and mc.gov.sa */
-.reg{width:100%;display:flex;flex-wrap:wrap;gap:12px}
-.reg-item{display:flex;align-items:center;gap:16px;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 16px}
-.reg-item img{height:36px;width:auto;flex:none}
-.reg-item div{display:flex;flex-direction:column;line-height:1.3;padding-inline-start:16px;border-inline-start:1px solid rgba(255,255,255,.14)}
+/* registration numbers, as plain text */
+.reg{width:100%;display:flex;flex-wrap:wrap;gap:8px 32px}
+.reg-item{display:flex;flex-direction:column;line-height:1.3}
 .reg-item span{font-size:12px;color:rgba(255,255,255,.6)}
 .reg-item b{font-size:14px;font-weight:600;color:#fff;letter-spacing:.02em}
-html[dir=rtl] .reg-item b{text-align:right}
-@media(max-width:600px){.reg-item{width:100%}.foot{padding-bottom:96px}}
+@media(max-width:600px){.foot{padding-bottom:96px}}
 
 /* featured service card (home page) */
 .svc-feature{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:16px;text-decoration:none;color:#fff;border-color:rgba(201,162,74,.55);background:linear-gradient(120deg,rgba(201,162,74,.16),rgba(255,255,255,.04) 55%)}
