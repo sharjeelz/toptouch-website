@@ -202,3 +202,50 @@ html[lang=ar] .svc h3,html[lang=ar] .value h3,html[lang=ar] .why h3,html[lang=ar
 .values.feats{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .values.feats .value{grid-column:auto}
 .btn .os{width:20px;height:20px;flex:none}
+
+/* language switch: a real link, styled like the old button */
+a.lang{display:inline-flex;align-items:center;text-decoration:none}
+
+/* footer legal line */
+.foot .legal-line{width:100%;font-size:13px;color:rgba(255,255,255,.55)}
+
+/* featured service card (home page) */
+.svc-feature{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:16px;text-decoration:none;color:#fff;border-color:rgba(201,162,74,.55);background:linear-gradient(120deg,rgba(201,162,74,.16),rgba(255,255,255,.04) 55%)}
+.svc-feature .ic{flex:none}
+.svc-feature > div{flex:1 1 380px}
+.svc-feature h3{margin-top:8px}
+.svc-feature p{margin:0;max-width:70ch}
+.svc-feature .more{font-weight:600;color:var(--gold2);border-bottom:1px solid var(--gold);white-space:nowrap}
+.svc-feature .badge{background:var(--gold);color:var(--navy)}
+
+/* ZATCA Phase 2 page */
+.hero h1.p2-title{font-size:clamp(32px,4.8vw,58px);max-width:22ch}
+.p2-text p{max-width:70ch;font-size:17px;margin:0 0 14px;color:var(--ink)}
+.p2-text p:last-child{color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.checks li{position:relative;padding:16px 18px;padding-inline-start:52px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.checks li::before{content:"";position:absolute;inset-inline-start:18px;top:19px;width:20px;height:20px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a1a33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pkgs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);overflow:hidden}
+.pkgs th,.pkgs td{padding:18px 22px;text-align:start;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.pkgs tbody tr:last-child th,.pkgs tbody tr:last-child td{border-bottom:0}
+.pkgs thead th{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);background:rgba(255,255,255,.04)}
+html[lang=ar] .pkgs thead th{letter-spacing:0;font-size:14px}
+.pkgs tbody th{font-size:18px;font-weight:600;color:#fff;width:24%}
+.pkgs td{color:rgba(255,255,255,.8)}
+.pkgs td.price{color:#fff;font-weight:600;width:38%}
+.p2-steps p{max-width:32ch;color:var(--muted);margin-top:16px}
+@media(min-width:1100px){.p2-steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.p2-steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.contact .ctas{margin-top:26px}
+@media(max-width:700px){
+  .pkgs,.pkgs tbody,.pkgs tr,.pkgs th,.pkgs td{display:block;width:auto!important}
+  .pkgs thead{display:none}
+  .pkgs{border:0;border-radius:0;overflow:visible}
+  .pkgs tbody tr{border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);margin-bottom:12px;background:rgba(255,255,255,.04)}
+  .pkgs tbody th{border-bottom:1px solid rgba(255,255,255,.1)!important}
+  .pkgs td{border-bottom:0}
+  .pkgs td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--gold2);margin-bottom:2px}
+  .pkgs td + td{padding-top:0}
+  .p2-steps li{padding-bottom:20px}
+}
+@media print{.rv{opacity:1!important;transform:none!important}}

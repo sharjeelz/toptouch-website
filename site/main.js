@@ -53,8 +53,14 @@
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
       const [attr, key] = el.dataset.i18nAttr.split(':'); el.setAttribute(attr, t(key));
     });
-    document.title = t('meta.title');
-    $('#lang').textContent = lang === 'ar' ? 'English' : 'العربية';
+    // Each page names its own title key (inv.meta.title, p2.meta.title); the home page uses meta.title.
+    document.title = t(document.querySelector('title').dataset.i18n || 'meta.title');
+    // The switch is a real link to the other language, so it also works when opened in a new tab.
+    const other = lang === 'ar' ? 'en' : 'ar';
+    const sw = $('#lang');
+    sw.textContent = t('lang.switch');
+    sw.setAttribute('href', `?lang=${other}`);
+    sw.setAttribute('hreflang', other);
 
     // Each page only has some of these sections; fill the ones that exist.
     const put = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
@@ -84,9 +90,12 @@
   let lang = new URLSearchParams(location.search).get('lang');
   if (!T[lang]) { try { lang = localStorage.getItem('tt-lang'); } catch (e) { lang = null; } }
   if (!T[lang]) lang = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
-  $('#lang').addEventListener('click', () => {
+  $('#lang').addEventListener('click', (e) => {
+    e.preventDefault();
     lang = lang === 'ar' ? 'en' : 'ar';
     try { localStorage.setItem('tt-lang', lang); } catch (e) {}
+    // Keep the address in step, so a copied or bookmarked link opens in this language.
+    history.replaceState(null, '', `?lang=${lang}${location.hash}`);
     render(lang);
   });
 
@@ -112,7 +121,7 @@
   if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
     let ok = true;
-    ['#f-name', '#f-email', '#f-msg'].forEach((s) => { const el = $(s); const bad = !el.value.trim() || (el.type === 'email' && !el.checkValidity()); el.setAttribute('aria-invalid', String(bad)); if (bad) ok = false; });
+    form.querySelectorAll('[required]').forEach((el) => { const bad = !el.value.trim() || (el.type === 'email' && !el.checkValidity()); el.setAttribute('aria-invalid', String(bad)); if (bad) ok = false; });
     if (!ok) return;
     const note = $('#form-note'), btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
