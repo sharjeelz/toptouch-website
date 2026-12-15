@@ -111,7 +111,9 @@ window.I18N = {
     "inv.license.d": "Top Touch Invoices is free to download and use for your business. You may not sell it or redistribute it as your own product. It is provided “as is”, without any warranty; you remain responsible for making sure your invoices meet your legal and tax obligations.",
     "inv.support": "Questions or problems? Contact us",
     "lang.switch": "العربية",
-    "footer.legal": "Top Touch Consulting is part of Raheel Zubair Holdings Company (one-person limited liability company) · CR 7053770322 · VAT 314657953900003 · Riyadh, Saudi Arabia",
+    "reg.vat.l": "VAT registration number", "reg.vat.alt": "Zakat, Tax and Customs Authority logo",
+    "reg.cr.l": "Commercial Registration number", "reg.cr.alt": "Ministry of Commerce logo",
+    "footer.legal": "Top Touch Consulting is part of Raheel Zubair Holdings Company (one-person limited liability company), Riyadh, Saudi Arabia.",
 
     "svc.p2.badge": "New",
     "svc.p2.t": "ZATCA Phase 2 e-invoicing",
@@ -290,7 +292,9 @@ window.I18N = {
     "inv.license.d": "برنامج فواتير توب تاتش مجاني للتحميل والاستخدام في أعمالك. لا يجوز بيعه أو إعادة توزيعه على أنه منتجك. يُقدَّم البرنامج «كما هو» دون أي ضمان، وتبقى مسؤولاً عن التأكد من أن فواتيرك تفي بالتزاماتك النظامية والضريبية.",
     "inv.support": "لديك سؤال أو مشكلة؟ تواصل معنا",
     "lang.switch": "English",
-    "footer.legal": "توب تاتش للاستشارات جزء من شركة راحيل زبير هولدينجز (شركة شخص واحد ذات مسؤولية محدودة) · السجل التجاري 7053770322 · الرقم الضريبي 314657953900003 · الرياض، المملكة العربية السعودية",
+    "reg.vat.l": "رقم التسجيل الضريبي", "reg.vat.alt": "شعار هيئة الزكاة والضريبة والجمارك",
+    "reg.cr.l": "رقم السجل التجاري", "reg.cr.alt": "شعار وزارة التجارة",
+    "footer.legal": "توب تاتش للاستشارات جزء من شركة راحيل زبير هولدينجز (شركة شخص واحد ذات مسؤولية محدودة)، الرياض، المملكة العربية السعودية.",
 
     "svc.p2.badge": "جديد",
     "svc.p2.t": "الفوترة الإلكترونية – المرحلة الثانية",
