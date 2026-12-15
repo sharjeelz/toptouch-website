@@ -216,7 +216,7 @@ a.lang{display:inline-flex;align-items:center;text-decoration:none}
 .reg-item span{font-size:12px;color:rgba(255,255,255,.6)}
 .reg-item b{font-size:14px;font-weight:600;color:#fff;letter-spacing:.02em}
 html[dir=rtl] .reg-item b{text-align:right}
-@media(max-width:600px){.reg-item{width:100%}}
+@media(max-width:600px){.reg-item{width:100%}.foot{padding-bottom:96px}}
 
 /* featured service card (home page) */
 .svc-feature{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:16px;text-decoration:none;color:#fff;border-color:rgba(201,162,74,.55);background:linear-gradient(120deg,rgba(201,162,74,.16),rgba(255,255,255,.04) 55%)}

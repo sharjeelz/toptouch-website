@@ -61,6 +61,12 @@
     sw.textContent = t('lang.switch');
     sw.setAttribute('href', `?lang=${other}`);
     sw.setAttribute('hreflang', other);
+    // Links to other pages of this site carry the language, so Arabic visitors stay in Arabic.
+    document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const base = a.dataset.href || (a.dataset.href = a.getAttribute('href'));
+      const [pathPart, hash] = base.split('#');
+      a.setAttribute('href', lang === 'ar' ? `${pathPart}?lang=ar${hash !== undefined ? `#${hash}` : ''}` : base);
+    });
 
     // Each page only has some of these sections; fill the ones that exist.
     const put = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
@@ -80,7 +86,8 @@
     const sel = $('#f-service');
     if (sel) {
       const cur = sel.value;
-      sel.innerHTML = `<option value="">${esc(t('contact.service.any'))}</option>` + SERVICES.map(([k]) => `<option value="${k}">${esc(t(`svc.${k}.t`))}</option>`).join('');
+      sel.innerHTML = `<option value="">${esc(t('contact.service.any'))}</option>` +
+        `<option value="zatca-phase-2">${esc(t('svc.p2.t'))}</option>` + SERVICES.map(([k]) => `<option value="${k}">${esc(t(`svc.${k}.t`))}</option>`).join('');
       sel.value = cur;
     }
     reveal();
